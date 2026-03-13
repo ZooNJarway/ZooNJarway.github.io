@@ -1,0 +1,236 @@
+site_name: ZooNJarway渗透测试学习记录
+site_url: https://ZooNJarway.github.io/
+site_description: 渗透测试全生命周期实战记录 - 从信息收集到域控渗透
+site_author: ZooNJarway
+
+# 仓库配置（替换成你的GitHub用户名）
+repo_name: ZooNJarway/penetration-testing-notes
+repo_url: https://github.com/ZooNJarway/penetration-testing-notes
+edit_uri: edit/main/docs/
+
+# Material主题配置
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.tabs              # 顶部导航选项卡
+    - navigation.tabs.sticky        # 顶部导航固定
+    - navigation.sections           # 侧边栏显示为章节
+    - navigation.expand             # 默认展开所有层级
+    - navigation.path               # 显示当前路径
+    - navigation.top                 # 返回顶部按钮
+    - search.suggest                 # 搜索建议
+    - search.highlight                # 搜索高亮
+    - content.tabs.link               # 内容标签页
+    - content.code.copy                # 代码块复制按钮
+    - content.code.annotate             # 代码注释
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: 切换暗色模式
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: 切换亮色模式
+  icon:
+    logo: material/shield-lock
+    repo: fontawesome/brands/github
+
+# 插件
+plugins:
+  - search:
+      lang:
+        - zh
+        - en
+  - tags:
+      tags_file: tags.md
+  - git-revision-date-localized:
+      enable_creation_date: true
+      type: date
+  - minify:
+      minify_html: true
+
+# 扩展插件
+markdown_extensions:
+  - admonition                    # 提示块
+  - pymdownx.details              # 可折叠的提示块
+  - pymdownx.superfences          # 代码块增强
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite          # 行内代码高亮
+  - pymdownx.tabbed:
+      alternate_style: true       # 标签页
+  - pymdownx.tasklist:
+      clickable_checkbox: true    # 可点击的复选框
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.critic                # 修订标记
+  - pymdownx.caret                 # 上标
+  - pymdownx.mark                  # 标记
+  - pymdownx.tilde                 # 下标
+  - pymdownx.smartsymbols          # 智能符号
+  - attr_list                      # 属性列表
+  - def_list                        # 定义列表
+  - footnotes                       # 脚注
+  - meta                            # 元数据
+  - tables                          # 表格
+  - toc:
+      permalink: true              # 目录锚点
+      title: 页面导航
+
+# 额外CSS（可选）
+extra_css:
+  - stylesheets/extra.css
+
+# 导航配置（根据你的目录结构调整）
+nav:
+  - 首页: index.md
+  
+  - 信息收集:
+    - 01-被动信息收集(DNS,子域名,cdn).md
+    - 02-被动信息收集(公司人员信息).md
+    - 03-主动信息收集(系统与技术架构探测).md
+    - 04-主动信息收集(资产与敏感数据).md
+  
+  - 漏洞扫描:
+    - 漏洞扫描(1).md
+    - 漏洞扫描(2).md
+  
+  - 边界突破:
+    - OWASP top10:
+      - A01-访问控制失效:
+        - 越权.md
+        - 跨域资源共享.md
+        - 跨站请求伪造.md
+        - 文件包含.md
+      - A02-加密机制失效:
+        - TLS降级攻击.md
+        - 加密密钥窃取.md
+      - A03-注入:
+        - SQL注入.md
+        - 跨站脚本注入.md
+        - 外部实体注入.md
+        - OS命令注入.md
+        - 反序列化.md
+        - LDAP注入.md
+        - Xpath注入.md
+        - CRLF注入.md
+        - NoSQL注入.md
+        - JNDI注入.md
+        - 服务端模板注入(SSTI).md
+      - A04-不安全的设计:
+        - 业务逻辑漏洞.md
+        - 架构安全缺陷.md
+      - A05-安全配置错误:
+        - 中间件解析漏洞.md
+        - 默认凭证利用.md
+        - 目录列表利用.md
+        - 详细的错误信息.md
+        - 危险端口暴露.md
+      - A06-不安全的组件:
+        - 易受攻击和过时的组件.md
+        - 软件成分分析绕过.md
+      - A07-身份认证失效:
+        - 会话劫持与固定.md
+        - 多因素认证绕过.md
+        - OAuth攻击利用.md
+        - JWT攻击技术.md
+        - 弱密码爆破&不安全的验证码.md
+      - A08-软件和数据完整性失效:
+        - CI-CD管道攻击.md
+        - Uploads.md
+        - Burp过狗.md
+      - A09-安全日志与监控失效:
+        - 日志绕过技术.md
+        - 监控系统绕过.md
+        - 攻击痕迹清除.md
+      - A10-服务端请求伪造:
+        - SSRF漏洞利用.md
+        - Redis-SSRF-未授权访问.md
+  
+  - 后渗透:
+    - 权限提升:
+      - Windows提权:
+        - MSF提权Payload(Win).md
+        - 内核漏洞提权.md
+        - 服务滥用.md
+        - DLL劫持.md
+        - 计划任务.md
+        - 密码凭证滥用.md
+        - 令牌操纵.md
+        - 绕过用户账户控制.md
+        - 组策略配置错误.md
+        - Pr攻击链.md
+      - Liunx提权:
+        - Linux提权常用命令.md
+        - 网状过滤器Netfilter.md
+        - 脏牛DirtyCow.md
+        - 脏管道DityPipe.md
+        - PAM.md
+        - Sudo.md
+        - SUID.md
+        - 可写的Systemd服务或Cron脚本.md
+        - LD_PRELOAD劫持.md
+        - 容器逃逸.md
+        - MSF提权Payload(Liunx).md
+      - 数据库提权:
+        - 数据库提权.md
+    - 横向移动:
+      - 环境搭建:
+        - Linux工作组环境搭建.md
+        - Windows工作组环境搭建.md
+      - 横向移动基础:
+        - 活动目录基础.md
+        - 内网架构与拓扑.md
+        - 网络分段与边界.md
+        - 网络协议分析.md
+        - 信任关系分析.md
+      - 内网信息收集:
+        - 内网信息收集.md
+      - 代理与隧道技术:
+        - 01-代理技术概述.md
+        - 02-端口转发概述.md
+        - 03-HTTP隧道技术.md
+        - 04-SSH隧道技术.md
+        - 05-ICMP隧道技术.md
+        - 06-反向隧道.md
+        - 07-VPN隧道.md
+      - 凭证攻击:
+        - 密码喷射.md
+        - 哈希传递.md
+    - 域控渗透:
+      - 域控渗透.md
+      - 域控环境搭建.md
+    - 其他:
+      - CobaltStrike基本使用.md
+      - CobaltStrike-Beacon指令大全.md
+      - msf快速上手.md
+  
+  - 其他攻击:
+    - ARP攻击.md
+    - DDOS攻击.md
+    - 高危服务边界突破.md
+    - 容器逃逸.md
+    - DNS劫持.md
+  
+  - 常用命令和工具:
+    - Hydra.md
+    - Nmap.md
+    - sqlmap.md
+    - 开源情报溯源.md
+    - 渗透测试常用命令.md
+    - 常用端口及其威胁.md
+    - Linux网络.md
+    - Netcat.md
+    - SSH手册.md
+
+# 版权信息
+copyright: Copyright &copy; 2026 ZooNJarway

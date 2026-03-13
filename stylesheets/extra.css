@@ -1,0 +1,39 @@
+/* 图片样式 */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1.5rem auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border: 1px solid #e0e0e0;
+}
+
+/* 暗色模式下的图片边框 */
+[data-md-color-scheme="slate"] img {
+    border-color: #2e2e2e;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* 代码块样式 */
+.highlight {
+    border-radius: 8px;
+}
+
+/* 表格样式 */
+.md-typeset table:not(.highlight) {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 提示块样式 */
+.admonition {
+    border-radius: 8px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* 导航栏样式 */
+.md-tabs {
+    background-color: rgba(0, 0, 0, 0.05);
+}

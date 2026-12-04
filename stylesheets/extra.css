@@ -1,0 +1,59 @@
+/* 图片样式 */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1.5rem auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border: 1px solid #e0e0e0;
+}
+
+/* 暗色模式下的图片边框 */
+[data-md-color-scheme="slate"] img {
+    border-color: #2e2e2e;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* 代码块样式 */
+.highlight {
+    border-radius: 8px;
+}
+
+/* 表格样式 */
+.md-typeset table:not(.highlight) {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 提示块样式 */
+.admonition {
+    border-radius: 8px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* 导航栏样式 */
+.md-tabs {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+/* 确保目录显示所有层级 */
+.md-sidebar--secondary .md-nav__item--nested > .md-nav__link {
+    font-weight: 500;
+}
+
+/* 展开所有目录层级（默认只展开到当前页面） */
+.md-sidebar--secondary .md-nav--secondary .md-nav__item--active > .md-nav--secondary {
+    display: block;
+}
+
+/* 调整缩进，让多层标题更清晰 */
+.md-sidebar--secondary .md-nav__item .md-nav__item {
+    padding-left: 0.6rem;
+}
+
+/* 三级标题样式 */
+.md-sidebar--secondary .md-nav__item .md-nav__item .md-nav__item .md-nav__link {
+    font-size: 0.7rem;
+    color: var(--md-default-fg-color--light);
+}
